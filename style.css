@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+:root{
+    --bg-1: #0b1220;
+    --accent-1: #7c3aed;
+    --accent-2: #06b6d4;
+    --accent-3: #f472b6;
+    --muted: #6b7280;
+    --card-bg: rgba(255,255,255,0.98);
+}
+
+*{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+
+html,body{height:100%;margin:0;color:#071124}
+
+/* Animated vibrant background */
+.gradient-bg{
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;
+    background: radial-gradient(1200px 600px at 10% 20%, rgba(124,58,237,0.18), transparent 8%),
+                radial-gradient(900px 500px at 90% 80%, rgba(6,182,212,0.14), transparent 10%),
+                linear-gradient(120deg, rgba(124,58,237,0.95) 0%, rgba(6,182,212,0.9) 50%, rgba(244,114,182,0.85) 100%);
+}
+
+/* floating shapes for depth */
+.gradient-bg::before,
+.gradient-bg::after{
+    content:'';position:absolute;border-radius:50%;filter:blur(60px);opacity:0.6;mix-blend-mode:screen;pointer-events:none;transform:translateZ(0);
+}
+.gradient-bg::before{width:520px;height:520px;left:-10%;top:-8%;background:linear-gradient(45deg,var(--accent-1),var(--accent-3));animation:float 12s ease-in-out infinite}
+.gradient-bg::after{width:420px;height:420px;right:-6%;bottom:-6%;background:linear-gradient(45deg,var(--accent-2),var(--accent-3));animation:float 14s ease-in-out infinite reverse}
+
+@keyframes float{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-24px) rotate(12deg)}100%{transform:translateY(0) rotate(0deg)}}
+
+/* Card */
+.card{background:var(--card-bg);border-radius:16px;padding:18px}
+.card-shadow{box-shadow:0 10px 30px rgba(2,6,23,0.18);border:1px solid rgba(15,23,42,0.05)}
+
+/* Inputs */
+.input{width:100%;padding:12px;border:1px solid rgba(15,23,42,0.06);border-radius:12px;background:white}
+.input:focus{outline:none;box-shadow:0 10px 30px rgba(124,58,237,0.12);border-color:var(--accent-1)}
+
+/* Primary button */
+.btn-primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;padding:12px;border-radius:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;box-shadow:0 8px 28px rgba(6,182,212,0.12);transition:transform .12s ease,box-shadow .12s ease}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(6,182,212,0.16)}
+
+/* Secondary button */
+.btn-secondary{background:transparent;border:2px solid var(--accent-2);color:var(--accent-2);padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn-secondary:hover{background:var(--accent-2);color:white}
+
+/* Small utilities */
+.text-muted{color:var(--muted)}
+.rounded-xl{border-radius:14px}
+
+/* Statistic cards */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stats-grid .card{display:flex;flex-direction:column;align-items:flex-start}
+
+/* Loan item */
+.loan-item{display:flex;justify-content:space-between;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid rgba(11,17,32,0.04);background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.95))}
+
+/* spinner */
+.loading-spinner{border:3px solid rgba(255,255,255,0.5);border-top:3px solid white;border-radius:50%;width:18px;height:18px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* responsive tweaks */
+@media(min-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
